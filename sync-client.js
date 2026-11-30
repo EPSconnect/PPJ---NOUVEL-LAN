@@ -26,6 +26,10 @@
   const encode = encodeURIComponent;
   const query = (school, cls) => "?school=" + encode(school) + "&class=" + encode(cls);
   const api = Object.freeze({
+    async teacherLogin(school,email,password) {
+      if(!schools.has(school)) throw new Error("Établissement invalide");
+      return call("/ne-teacher-login",{method:"POST",body:{school,email,password}});
+    },
     async sessionStatus(school, cls, signal) {
       check(school, cls);
       return call("/ne-session-status" + query(school, cls), { signal });
